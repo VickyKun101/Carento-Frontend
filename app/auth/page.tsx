@@ -82,8 +82,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-slate-700 mb-2"
-                >
+                  className="block text-sm font-medium text-slate-700 mb-2">
                   Email address
                 </label>
 
@@ -109,15 +108,13 @@ export default function LoginPage() {
                 <div className="flex items-center justify-between mb-2">
                   <label
                     htmlFor="password"
-                    className="block text-sm font-medium text-slate-700"
-                  >
+                    className="block text-sm font-medium text-slate-700">
                     Password
                   </label>
 
                   <Link
                     href="/forgot-password"
-                    className="text-sm font-medium text-green-600 hover:text-green-700 transition-colors"
-                  >
+                    className="text-sm font-medium text-green-600 hover:text-green-700 transition-colors">
                     Forgot password?
                   </Link>
                 </div>
@@ -143,8 +140,7 @@ export default function LoginPage() {
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-                  >
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
                     {showPassword ? (
                       <FaEyeSlash size={18} />
                     ) : (
@@ -200,16 +196,14 @@ export default function LoginPage() {
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700"
-              >
+                className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700">
                 <span className="font-bold text-lg">G</span>
                 Google
               </button>
 
               <button
                 type="button"
-                className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700"
-              >
+                className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700">
                 <span className="font-bold text-lg"></span>
                 Apple
               </button>
@@ -220,8 +214,7 @@ export default function LoginPage() {
               Don't have an account?{" "}
               <Link
                 href="/auth/register"
-                className="font-semibold text-green-600 hover:text-green-700 transition-colors"
-              >
+                className="font-semibold text-green-600 hover:text-green-700 transition-colors">
                 Create new Account
               </Link>
             </p>

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function UserLayout({ children }:  {children: React.ReactNode }) {
   return (
     <div className={`${geistSans.variable} ${monserat.variable} ${borel.variable} antialiased`}>
-      <main className="">{children}</main>
+        <main className="">{children}</main>
       <ScrollToTop/>
     </div>
   );

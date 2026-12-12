@@ -35,8 +35,9 @@ const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
     const res = await CreateAccount(data);
 
     if (res.status) {
+      sessionStorage.setItem("carentoPendingEmail", email.trim().toLowerCase());
       toast.success(res.message);
-      router.push("/auth");
+      router.push(`/auth/verify?email=${encodeURIComponent(email.trim().toLowerCase())}`);
     } else {
       toast.error(res.message);
     }
@@ -72,8 +73,7 @@ const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-slate-700 mb-2"
-              >
+                className="block text-sm font-medium text-slate-700 mb-2">
                 Email address
               </label>
 
@@ -147,8 +147,7 @@ const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
                               type="button"
                               onClick={() => setShowPassword(!showPassword)}
                               aria-label={showPassword ? "Hide password" : "Show password"}
-                              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-                            >
+                              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
                               {showPassword ? (
                                 <FaEyeSlash size={18} />
                               ) : (
@@ -192,16 +191,14 @@ const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700"
-            >
+              className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700">
               <span className="font-bold text-lg">G</span>
               Google
             </button>
 
             <button
               type="button"
-              className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700"
-            >
+              className="h-11 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 text-sm font-medium text-slate-700">
               <span className="font-bold text-lg"></span>
               Apple
             </button>
@@ -212,8 +209,7 @@ const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
             Already have an account?{" "}
             <Link
               href="/auth"
-              className="font-semibold text-green-600 hover:text-green-700 transition-colors"
-            >
+              className="font-semibold text-green-600 hover:text-green-700 transition-colors">
               Login
             </Link>
           </p>

@@ -186,22 +186,22 @@ export default function DealersPage() {
           </div>
           <div className="grid grid-cols-2 gap-5">
             <img
-              src="/dealers/mission-1.jpg"
+              src="/images/selling-4.jpg"
               alt=""
               className="w-full h-[250px] md:h-[300px] object-cover rounded-xl"
             />
             <img
-              src="/dealers/mission-2.jpg"
+              src="/images/selling-3.jpg"
               alt=""
               className="w-full h-[250px] md:h-[300px] object-cover rounded-xl"
             />
             <img
-              src="/dealers/mission-3.jpg"
+              src="/images/selling-2.jpg"
               alt=""
               className="w-full h-[250px] md:h-[300px] object-cover rounded-xl"
             />
             <img
-              src="/dealers/mission-4.jpg"
+              src="/images/selling-1.jpg"
               alt=""
               className="w-full h-[250px] md:h-[300px] object-cover rounded-xl"
             />

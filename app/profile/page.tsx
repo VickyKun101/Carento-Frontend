@@ -76,6 +76,7 @@ export default function ProfilePage() {
               {sales.map((s, i) => <article key={String(s.order.id ?? i)} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900"><div><p className="font-semibold text-slate-900 dark:text-white">Purchase · {s.vehicleTitle}</p><p className="mt-1 text-sm text-slate-500">{String(s.order.orderNumber ?? "Order")} · {String(s.order.status ?? "pending")}</p></div><p className="font-bold text-slate-900 dark:text-white">{money(s.order.totalAmount, s.order.currency)}</p></article>)}
             </div>}
         </section>
+        
         <p className="mt-8 flex items-center gap-2 text-xs text-slate-400"><FaClock/> Order status is supplied by Carento's order service.</p>
       </div>
     </main>

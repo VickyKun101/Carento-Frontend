@@ -33,6 +33,8 @@ const images = {
     "/images/car-2.png",
     "/images/car-3.png",
     "/images/car-4.png",
+    "/images/car-5.jpg",
+    "/images/car-6.jpg",
   ],
   selling: [
     "/images/selling-1.jpg",
@@ -41,8 +43,9 @@ const images = {
     "/images/selling-4.jpg",
     "/images/selling-5.jpg",
   ],
-  events: ["/images/event-1.jpg", "/images/event-2.jpg"],
-  appBackground: "/images/app-background.jpg",
+  events: ["/images/event-1.jpg",
+   "/images/event-2.jpg"],
+  appBackground: "/images/audi.png",
   appCars: "/images/app-cars.png",
   users: ["/images/user-1.jpg", "/images/user-2.jpg", "/images/user-3.jpg"],
 };
@@ -124,10 +127,10 @@ const cars = [
     seats: "7 seats",
   },
   {
-    name: "Lexus IS 300h F Sport",
+    name: "Subaru Impreza WRX STI",
     location: "Manchester, England",
     price: 575.00,
-    image: images.cars[3],
+    image: images.cars[4],
     rating: "4.81",
     reviews: "881 reviews",
     mileage: "24,200 miles",
@@ -136,10 +139,10 @@ const cars = [
     seats: "7 seats",
   },
   {
-    name: "Lexus IS 300h F Sport",
+    name: "Mini Cooper S Hardrop",
     location: "Manchester, England",
     price: 625.00,
-    image: images.cars[3],
+    image: images.cars[5],
     rating: "4.75",
     reviews: "812 reviews",
     mileage: "27,500 miles",
@@ -154,14 +157,14 @@ const events = [
     category: "Trend",
     title: "2025 BMW 5 Series Review: A balanced luxury sedan",
     image: images.events[0],
-    author: "Steven Job",
+    author: "Michael Richards",
     avatar: "/images/author-1.jpg",
   },
   {
     category: "Discovery",
     title: "2025 Ruf Rodeo is ready to wrangle some rough roads",
     image: images.events[1],
-    author: "David Jame",
+    author: "David James",
     avatar: "/images/author-2.jpg",
   },
 ];
@@ -322,7 +325,7 @@ function LoanCalculator() {
                   step={field.step}
                   value={field.value}
                   onChange={(event) =>
-                    field.setValue(event.target.value)
+                    field.setValue(event.target.value)  
                   }
                   placeholder={field.placeholder}
                   className="h-14 w-full rounded-lg border border-[#353535] bg-transparent px-4 text-base outline-none transition focus:border-[#70f075]"
@@ -599,13 +602,12 @@ function UpcomingEvents() {
           {displayedEvents.map((event) => (
             <article
               key={event.title}
-              className="overflow-hidden rounded-xl bg-[#303030]"
-            >
+              className="overflow-hidden rounded-xl bg-[#303030]">
               <div className="relative">
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="h-52 w-full object-cover sm:h-48"
+                  className="h-50 w-full object-cover sm:h-45"
                 />
                 <span className="absolute bottom-0 right-5 translate-y-1/2 rounded-full bg-[#80a8a5] px-5 py-3 text-sm font-medium">
                   {event.category}
@@ -659,7 +661,7 @@ function AppPromotion() {
       className="relative overflow-hidden bg-cover bg-center px-5 py-16 text-black sm:py-20"
       style={{
         backgroundImage:
-          "linear-gradient(110deg,rgba(130,195,133,.94),rgba(112,240,117,.7)),url('/images/app-background.jpg')",
+          "linear-gradient(110deg,rgba(130,195,133,.94),rgba(112,240,117,.7)),url('/images/audi.png')",
       }}
     >
       <div className="relative z-10 mx-auto max-w-5xl">
@@ -710,67 +712,67 @@ function AppPromotion() {
     </section>
   );
 }
+// }
 
-function SubscribeFooter() {
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+// function SubscribeFooter() {
+//   const [email, setEmail] = useState("");
+//   const [message, setMessage] = useState("");
 
-  function handleSubscribe(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
+//   function handleSubscribe(
+//     event: React.FormEvent<HTMLFormElement>
+//   ) {
+//     event.preventDefault();
 
-    setMessage(
-      "Email validated. Connect your newsletter API to complete your subscription."
-    );
-  }
+//     setMessage(
+//       "Email validated. Connect your newsletter API to complete your subscription."
+//     );
+//   }
 
-  return (
-    <footer className="bg-black px-5 py-12 sm:py-16">
-      <div className="mx-auto max-w-5xl">
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <h2 className="max-w-md text-2xl font-bold leading-9 sm:text-3xl">
-            Subscribe to see secret deals prices drop the moment you sign up!
-          </h2>
+//   return (
+//     <footer className="bg-black px-5 py-12 sm:py-16">
+//       <div className="mx-auto max-w-5xl">
+//         <div className="grid items-center gap-8 md:grid-cols-2">
+//           <h2 className="max-w-md text-2xl font-bold leading-9 sm:text-3xl">
+//             Subscribe to see secret deals prices drop the moment you sign up!
+//           </h2>
 
-          <form
-            onSubmit={handleSubscribe}
-            className="flex flex-col gap-3 sm:flex-row"
-          >
-            <div className="flex h-14 min-w-0 flex-1 items-center gap-3 rounded-lg border border-[#333] px-4">
-              <Mail size={19} className="shrink-0 text-[#888]" />
+//           <form
+//             onSubmit={handleSubscribe}
+//             className="flex flex-col gap-3 sm:flex-row"
+//           >
+//             <div className="flex h-14 min-w-0 flex-1 items-center gap-3 rounded-lg border border-[#333] px-4">
+//               <Mail size={19} className="shrink-0 text-[#888]" />
 
-              <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="Enter your email"
-                aria-label="Email address"
-                required
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#777]"
-              />
-            </div>
+//               <input
+//                 type="email"
+//                 value={email}
+//                 onChange={(event) => setEmail(event.target.value)}
+//                 placeholder="Enter your email"
+//                 aria-label="Email address"
+//                 required
+//                 className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#777]"
+//               />
+//             </div>
 
-            <button
-              type="submit"
-              className="h-14 rounded-xl bg-[#70f075] px-7 font-semibold text-black transition hover:bg-[#5fe765]"
-            >
-              Subscribe
-            </button>
-          </form>
-        </div>
+//             <button
+//               type="submit"
+//               className="h-14 rounded-xl bg-[#70f075] px-7 font-semibold text-black transition hover:bg-[#5fe765]">
+//               Subscribe
+//             </button>
+//           </form>
+//         </div>
 
-        {message && (
-          <p role="status" className="mt-4 text-sm text-[#70f075]">
-            {message}
-          </p>
-        )}
+//         {message && (
+//           <p role="status" className="mt-4 text-sm text-[#70f075]">
+//             {message}
+//           </p>
+//         )}
 
-        <div className="mt-10 border-t border-[#252525]" />
-      </div>
-    </footer>
-  );
-}
+//         <div className="mt-10 border-t border-[#252525]" />
+//       </div>
+//     </footer>
+//   );
+// }
 
   export function CarentoSections() {
   return (
@@ -781,7 +783,7 @@ function SubscribeFooter() {
       <SellYourCar />
       <UpcomingEvents />
       <AppPromotion />
-      <SubscribeFooter />
+      {/* <SubscribeFooter /> */}
     </main>
   );
 }

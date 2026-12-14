@@ -1,8 +1,4 @@
 
-import { generate } from "effect/unstable/cli/Completions"
-import { MigrationError } from "effect/unstable/sql/Migrator"
-import {Plus} from "lucide-react"
-
 export default function AdminCarsPage(){
     return(
         <div>

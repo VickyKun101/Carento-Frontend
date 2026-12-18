@@ -91,8 +91,7 @@ export default function ContactPage() {
           {agents.map((agent) => (
             <article
               key={agent.city}
-              className="rounded-xl border border-[#303030] bg-[#171717] p-6 transition-colors duration-300 hover:border-[#4a4a4a] sm:p-7"
-            >
+              className="rounded-xl border border-[#303030] bg-[#171717] p-6 transition-colors duration-300 hover:border-[#4a4a4a] sm:p-7">
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-[#383838]">
                 <CarFront
                   size={35}
@@ -116,8 +115,7 @@ export default function ContactPage() {
 
                 <a
                   href={`tel:${agent.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 transition-colors hover:text-[#70f075]"
-                >
+                  className="flex items-center gap-3 transition-colors hover:text-[#70f075]">
                   <Phone
                     size={19}
                     className="shrink-0 text-[#a8a8a8]"
@@ -126,8 +124,7 @@ export default function ContactPage() {
                 </a>
                 <a
                   href={`mailto:${agent.email}`}
-                  className="flex items-center gap-3 break-all transition-colors hover:text-[#70f075]"
-                >
+                  className="flex items-center gap-3 break-all transition-colors hover:text-[#70f075]">
                   <Mail
                     size={19}
                     className="shrink-0 text-[#a8a8a8]"
@@ -152,8 +149,7 @@ export default function ContactPage() {
             <div>
               <label
                 htmlFor="firstName"
-                className="mb-2 block text-sm font-medium"
-              >
+                className="mb-2 block text-sm font-medium">
                 First Name
               </label>
 
@@ -221,8 +217,7 @@ export default function ContactPage() {
             <div>
               <label
                 htmlFor="phone"
-                className="mb-2 block text-sm font-medium"
-              >
+                className="mb-2 block text-sm font-medium">
                 Phone Number
               </label>
 
@@ -244,8 +239,7 @@ export default function ContactPage() {
             <div>
               <label
                 htmlFor="message"
-                className="mb-2 block text-sm font-medium"
-              >
+                className="mb-2 block text-sm font-medium">
                 Your Message
               </label>
 
@@ -272,15 +266,13 @@ export default function ContactPage() {
                 Agree to our{" "}
                 <a
                   href="/terms"
-                  className="text-white underline underline-offset-2"
-                >
+                  className="text-white underline underline-offset-2">
                   Terms of service
                 </a>{" "}
                 and{" "}
                 <a
                   href="/privacy"
-                  className="text-white underline underline-offset-2"
-                >
+                  className="text-white underline underline-offset-2">
                   Privacy Policy
                 </a>
               </span>
@@ -290,8 +282,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex h-14 w-full items-center justify-center gap-3 rounded-lg bg-[#70f075] px-5 font-semibold text-[#171717] transition-colors hover:bg-[#5ee565] disabled:cursor-not-allowed disabled:opacity-60"
-            >
+              className="flex h-14 w-full items-center justify-center gap-3 rounded-lg bg-[#70f075] px-5 font-semibold text-[#171717] transition-colors hover:bg-[#5ee565] disabled:cursor-not-allowed disabled:opacity-60">
               {isSubmitting ? "Processing..." : "Send message"}
               {!isSubmitting && <ArrowRight size={21} />}
             </button>
@@ -299,8 +290,7 @@ export default function ContactPage() {
             {status && (
               <p
                 role="status"
-                className="rounded-lg border border-[#353535] p-4 text-sm leading-6 text-[#70f075]"
-              >
+                className="rounded-lg border border-[#353535] p-4 text-sm leading-6 text-[#70f075]">
                 {status}
               </p>
             )}

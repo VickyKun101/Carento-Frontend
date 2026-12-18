@@ -712,67 +712,6 @@ function AppPromotion() {
     </section>
   );
 }
-// }
-
-// function SubscribeFooter() {
-//   const [email, setEmail] = useState("");
-//   const [message, setMessage] = useState("");
-
-//   function handleSubscribe(
-//     event: React.FormEvent<HTMLFormElement>
-//   ) {
-//     event.preventDefault();
-
-//     setMessage(
-//       "Email validated. Connect your newsletter API to complete your subscription."
-//     );
-//   }
-
-//   return (
-//     <footer className="bg-black px-5 py-12 sm:py-16">
-//       <div className="mx-auto max-w-5xl">
-//         <div className="grid items-center gap-8 md:grid-cols-2">
-//           <h2 className="max-w-md text-2xl font-bold leading-9 sm:text-3xl">
-//             Subscribe to see secret deals prices drop the moment you sign up!
-//           </h2>
-
-//           <form
-//             onSubmit={handleSubscribe}
-//             className="flex flex-col gap-3 sm:flex-row"
-//           >
-//             <div className="flex h-14 min-w-0 flex-1 items-center gap-3 rounded-lg border border-[#333] px-4">
-//               <Mail size={19} className="shrink-0 text-[#888]" />
-
-//               <input
-//                 type="email"
-//                 value={email}
-//                 onChange={(event) => setEmail(event.target.value)}
-//                 placeholder="Enter your email"
-//                 aria-label="Email address"
-//                 required
-//                 className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#777]"
-//               />
-//             </div>
-
-//             <button
-//               type="submit"
-//               className="h-14 rounded-xl bg-[#70f075] px-7 font-semibold text-black transition hover:bg-[#5fe765]">
-//               Subscribe
-//             </button>
-//           </form>
-//         </div>
-
-//         {message && (
-//           <p role="status" className="mt-4 text-sm text-[#70f075]">
-//             {message}
-//           </p>
-//         )}
-
-//         <div className="mt-10 border-t border-[#252525]" />
-//       </div>
-//     </footer>
-//   );
-// }
 
   export function CarentoSections() {
   return (

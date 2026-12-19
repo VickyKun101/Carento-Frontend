@@ -67,7 +67,7 @@ export default function Header1() {
             </a>
             <a
               href="mailto:montfortv22@gmail.com"
-              className="hidden xs:flex gap-1.5 items-center hover:text-[#70f46d] transition-colors">
+              className="hidden sm:flex gap-1.5 items-center hover:text-[#70f46d] transition-colors">
               <IoIosMail className="size-4" />
               <span className="truncate max-w-[160px] sm:max-w-none">
                 montfortv22@gmail.com
@@ -94,15 +94,15 @@ export default function Header1() {
 
         {/* Main Navigation Bar */}
         <div
-          className={`border-b px-4 py-3 flex items-center justify-between transition-colors duration-300 ${
+          className={`border-b px-3 sm:px-4 py-3 flex items-center justify-between gap-2 transition-colors duration-300 ${
             path === "/"
               ? "border-white/20 text-white"
               : "border-slate-200 dark:border-slate-700 bg-white text-black dark:text-white dark:bg-slate-800"
           } ${scrolled && path === "/" ? "bg-green-900/90 backdrop-blur-md shadow-md" : ""}`}>
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <TbSteeringWheelFilled className="size-8 sm:size-10 text-[#70f46d]" />
-            <span className="font-bold text-2xl sm:text-[30px] tracking-tight">
+          <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <TbSteeringWheelFilled className="size-7 sm:size-10 text-[#70f46d]" />
+            <span className="font-bold text-xl sm:text-[30px] tracking-tight">
               Carento
             </span>
           </Link>
@@ -124,7 +124,7 @@ export default function Header1() {
           </div>
 
           {/* Actions & Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <Link href="/shop" aria-label={`Saved vehicles${savedCount ? `, ${savedCount} items` : ""}`} className="relative rounded-lg p-2 text-current transition hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-black">
               <span className="text-sm font-semibold">Saved</span>
               {savedCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-green-600 px-1 text-[10px] font-bold text-black">{savedCount}</span>}
@@ -135,7 +135,7 @@ export default function Header1() {
                   <IoMdPerson className="group-hover:text-black" size={22} />
                   <span className="hidden xl:inline max-w-28 truncate text-sm font-medium group-hover:text-black">{user?.name || "Account"}</span>
                 </button>
-                <div className="invisible pointer-events-none absolute right-0 top-full z-50 mt-2 w-60 translate-y-1 rounded-xl border border-slate-200 bg-white p-2 text-slate-800 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                <div className="invisible pointer-events-none absolute right-0 top-full z-50 mt-2 w-[min(15rem,calc(100vw-1.5rem))] translate-y-1 rounded-xl border border-slate-200 bg-white p-2 text-slate-800 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                   <div className="border-b border-slate-100 px-3 py-2 dark:border-slate-700">
                     <p className="truncate text-sm font-semibold">{user?.name || "Carento account"}</p>
                     <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
@@ -179,7 +179,7 @@ export default function Header1() {
 
         {/* Mobile Slide-Out Menu */}
         <div
-          className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity duration-300 ${
+          className={`fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-sm lg:hidden transition-opacity duration-300 ${
             mobileMenuOpen
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
@@ -187,7 +187,7 @@ export default function Header1() {
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className={`fixed top-0 right-0 bottom-0 w-[80%] max-w-[320px] bg-slate-900 text-white p-6 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-in-out ${
+            className={`fixed top-0 right-0 bottom-0 w-[85%] max-w-[320px] overflow-y-auto bg-slate-900 text-white p-5 sm:p-6 flex flex-col justify-between gap-6 shadow-2xl transition-transform duration-300 ease-in-out ${
               mobileMenuOpen ? "translate-x-0" : "translate-x-full"
             }`}
             onClick={(e) => e.stopPropagation()}

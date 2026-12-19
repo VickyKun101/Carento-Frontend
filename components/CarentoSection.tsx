@@ -178,7 +178,7 @@ function SectionHeading({
 }) {
   return (
     <div>
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
         {title}
       </h2>
       {subtitle && (
@@ -192,13 +192,13 @@ function SectionHeading({
 
 function HowItWorks() {
   return (
-    <section className="border-t border-[#292929] bg-[#171717] px-5 py-20 sm:py-24">
+    <section className="border-t border-[#292929] bg-[#171717] px-5 py-14 sm:py-24">
       <div className="mx-auto max-w-5xl w-full">
         <div className="text-center">
           <p className="text-sm font-medium tracking-widest text-[#777]">
             HOW IT WORKS
           </p>
-          <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-bold leading-tight sm:text-5xl w-full lg:text-6xl">
+          <h1 className="mx-auto mt-4 max-w-4xl text-2xl font-bold leading-tight sm:text-5xl w-full lg:text-6xl">
             Presenting Your New Go-To Car
             <br className="hidden sm:block" /> Rental Experience
           </h1>
@@ -208,7 +208,7 @@ function HowItWorks() {
           {steps.map(({ icon: Icon, title, description }) => (
             <div key={title} className="text-center">
               <Icon
-                size={65}
+                size={52}
                 strokeWidth={1.6}
                 className="mx-auto mb-5 text-white"
               />
@@ -256,7 +256,7 @@ function LoanCalculator() {
 
   return (
     <section
-      className="relative overflow-hidden bg-cover bg-center px-5 py-20 sm:py-24"
+      className="relative overflow-hidden bg-cover bg-center px-5 py-14 sm:py-24"
       style={{
         backgroundImage: `linear-gradient(rgba(13,15,16,.65),rgba(13,15,16,.78)),url('${images.loanBackground}')`,
       }}>
@@ -269,7 +269,7 @@ function LoanCalculator() {
           with no markups, no fees, and no obligations.
         </p>
 
-        <div className="mt-8 rounded-xl border border-white/5 bg-[#191919] p-5 shadow-2xl sm:p-9 md:p-12">
+        <div className="mt-8 rounded-xl border border-white/5 bg-[#191919] p-4 shadow-2xl sm:p-9 md:p-12">
           <h3 className="text-2xl font-bold sm:text-3xl">
             Car Loan Calculator
           </h3>
@@ -370,8 +370,8 @@ function LoanCalculator() {
             ["168K", "Happy Customers"],
           ].map(([number, label]) => (
             <div key={label}>
-              <p className="text-4xl font-bold sm:text-5xl">{number}</p>
-              <p className="mt-3 max-w-32 text-base font-semibold leading-7">
+              <p className="text-3xl font-bold sm:text-5xl">{number}</p>
+              <p className="mt-2 sm:mt-3 max-w-32 text-sm sm:text-base font-semibold leading-6 sm:leading-7">
                 {label}
               </p>
             </div>
@@ -406,9 +406,9 @@ function LoanCalculator() {
 
 function FeaturedListings() {
   return (
-    <section className="bg-[#171717] px-5 py-20 sm:py-24">
+    <section className="bg-[#171717] px-5 py-14 sm:py-24">
       <div className="mx-auto max-w-5xl">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <SectionHeading
             title="Featured Listings"
             subtitle="Find the perfect ride for any occasion"
@@ -444,7 +444,7 @@ function FeaturedListings() {
                   <MapPin size={17} /> {car.location}
                 </p>
 
-                <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 text-sm text-[#ddd]">
+                <div className="mt-6 sm:mt-10 grid grid-cols-2 gap-x-3 sm:gap-x-4 gap-y-4 sm:gap-y-5 text-sm text-[#ddd]">
                   <div className="flex items-center gap-2">
                     <Gauge size={19} /> {car.mileage}
                   </div>
@@ -480,7 +480,7 @@ function FeaturedListings() {
 
 function SellYourCar() {
   return (
-    <section className="relative overflow-hidden bg-[#303030] px-5 py-20 sm:py-24">
+    <section className="relative overflow-hidden bg-[#303030] px-5 py-14 sm:py-24">
       <div className="pointer-events-none absolute -bottom-32 -right-48 h-[650px] w-[650px] rounded-full bg-[#426c45] sm:h-[850px] sm:w-[850px]" />
 
       <div className="relative mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2 w-full">
@@ -518,38 +518,38 @@ function SellYourCar() {
 
           <a
             href="/vehicle"
-            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#70f075] px-6 py-4 font-semibold text-[#171717] transition hover:bg-[#5fe765]">
+            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#70f075] px-5 py-3.5 sm:px-6 sm:py-4 font-semibold text-[#171717] transition hover:bg-[#5fe765]">
             Get Started Now <ArrowRight size={20} />
           </a>
         </div>
 
-<div className="grid grid-cols-2 items-center gap-4">
+<div className="grid grid-cols-2 items-center gap-3 sm:gap-4">
           <img
             src={images.selling[0]}
             alt="Customer viewing a vehicle"
-            className="h-64 w-full rounded-[55px] object-cover sm:h-80"
+            className="h-48 w-full rounded-[32px] object-cover sm:h-80 sm:rounded-[55px]"
           />
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <img
               src={images.selling[1]}
               alt="Customer choosing a car"
-              className="h-52 w-full rounded-[45px] object-cover"
+              className="h-36 w-full rounded-[28px] object-cover sm:h-52 sm:rounded-[45px]"
             />
             <img
               src={images.selling[2]}
               alt="Customer inside a vehicle"
-              className="h-44 w-full rounded-[45px] object-cover"
+              className="h-32 w-full rounded-[28px] object-cover sm:h-44 sm:rounded-[45px]"
             />
           </div>
           <img
             src={images.selling[3]}
             alt="Customer enjoying a car"
-            className="col-span-1 h-48 w-full rounded-[45px] object-cover"
+            className="col-span-1 h-32 w-full rounded-[28px] object-cover sm:h-48 sm:rounded-[45px]"
           />
           <img
             src={images.selling[4]}
             alt="Customer completing a car purchase"
-            className="col-span-1 h-48 w-full rounded-[45px] object-cover"
+            className="col-span-1 h-32 w-full rounded-[28px] object-cover sm:h-48 sm:rounded-[45px]"
           />
         </div>
       </div>
@@ -566,9 +566,9 @@ function UpcomingEvents() {
   ];
 
   return (
-    <section className="bg-[#171717] px-5 py-20 sm:py-24">
+    <section className="bg-[#171717] px-5 py-14 sm:py-24">
       <div className="mx-auto max-w-5xl">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <SectionHeading
             title="Upcoming Cars & Events"
             subtitle="Stay ahead with the latest car releases and upcoming events"
@@ -607,7 +607,7 @@ function UpcomingEvents() {
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="h-50 w-full object-cover sm:h-45"
+                  className="h-[200px] w-full object-cover sm:h-[180px]"
                 />
                 <span className="absolute bottom-0 right-5 translate-y-1/2 rounded-full bg-[#80a8a5] px-5 py-3 text-sm font-medium">
                   {event.category}
@@ -658,7 +658,7 @@ function UpcomingEvents() {
 function AppPromotion() {
   return (
     <section
-      className="relative overflow-hidden bg-cover bg-center px-5 py-16 text-black sm:py-20"
+      className="relative overflow-hidden bg-cover bg-center px-5 py-12 text-black sm:py-20"
       style={{
         backgroundImage:
           "linear-gradient(110deg,rgba(130,195,133,.94),rgba(112,240,117,.7)),url('/images/audi.png')",
@@ -679,7 +679,7 @@ function AppPromotion() {
               href="https://play.google.com/store"
               target="_blank"
               rel="noreferrer"
-              className="flex min-w-44 items-center gap-3 rounded-lg bg-black px-4 py-3 text-white"
+              className="flex w-full min-w-44 items-center gap-3 rounded-lg bg-black px-4 py-3 text-white sm:w-auto"
             >
               <Smartphone size={28} />
               <span>
@@ -692,7 +692,7 @@ function AppPromotion() {
               href="https://www.apple.com/app-store/"
               target="_blank"
               rel="noreferrer"
-              className="flex min-w-44 items-center gap-3 rounded-lg bg-black px-4 py-3 text-white"
+              className="flex w-full min-w-44 items-center gap-3 rounded-lg bg-black px-4 py-3 text-white sm:w-auto"
             >
               <Smartphone size={28} />
               <span>

@@ -31,9 +31,10 @@ export default function Card({
       <div className="border border-[#dde1de] dark:border-none  rounded-[20px] p-0 relative hover:shadow-xl transform transition-transform duration-800 hover:-translate-y-1.5">
         <div className="w-full h-[250px] rounded-t-[20px] relative">
           <Image
-            src="/highlander.jpg"
+            src={ImageUrl}
             fill
-            alt="highlander"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            alt={name}
             className=" object-cover rounded-t-[20px]"
           />
           <p className="bg-white dark:bg-black w-[140px] dark:text-white text-black text-[14px] text-center gap-2 rounded-[30px] relative top-[16em] left-[10em] z-40 border border-[#dde1de] dark:border-none flex items-center">

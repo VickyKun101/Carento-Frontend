@@ -61,7 +61,7 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-gray-400">
               <div className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
-                <span>2356 Oakwood Drive, Suite 18, San Francisco, California 94111, US</span>
+                <span>2356 Oakwood Drive, Suite 18, San Francisco, California 94111, USA</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock size={16} className="shrink-0" />

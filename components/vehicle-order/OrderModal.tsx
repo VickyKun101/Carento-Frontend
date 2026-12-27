@@ -31,14 +31,20 @@ function toLocalInput(d: Date) {
 const inputClass =
   "w-full h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10";
 
+// Details typed into the home page search arrive in the page address
+function fromSearch(key: string) {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get(key) ?? "";
+}
+
 export default function OrderModal({ listing, onClose, onDone }: Props) {
   const { isAuthenticated } = useAuth();
   const router = useRouter();
   const isRent = listing.type === "rent";
 
-  const [pickupAt, setPickupAt] = useState("");
-  const [returnAt, setReturnAt] = useState("");
-  const [pickupLocation, setPickupLocation] = useState("");
+  const [pickupAt, setPickupAt] = useState(() => fromSearch("pickUpAt"));
+  const [returnAt, setReturnAt] = useState(() => fromSearch("returnAt"));
+  const [pickupLocation, setPickupLocation] = useState(() => fromSearch("pickUp"));
   const [driverName, setDriverName] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");

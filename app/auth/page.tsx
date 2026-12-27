@@ -47,9 +47,9 @@ export default function LoginPage() {
       } else {
         toast.error(res.message);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Login Failed:", error);
-      toast.error("An unexpected error occured");
+      toast.error(error?.response?.data?.message ?? "Could not reach the server. Please try again.");
     } finally {
       setIsLoading(false);
     }

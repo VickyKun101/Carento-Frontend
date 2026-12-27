@@ -3,6 +3,8 @@
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import HeroSearch from "@/components/search";
 import Card from "@/components/card";
+import { useListings, bookingUrl, imageUrl } from "@/components/useListings";
+import { formatMoney } from "@/components/vehicle-order/format";
 import { carBrands } from "@/utils/brands";
 import CardBrandCard from "@/components/car-ui/brands-car";
 import Marquee from "react-fast-marquee";
@@ -10,6 +12,7 @@ import SectionHead from "@/components/car-ui/sectionHead";
 import { CarentoSections } from "@/components/CarentoSection";
 
 export default function Section() {
+  const { listings, status } = useListings();
   return (
     // overflow-x-hidden stops any stray element from causing sideways scroll on phones
     <div className="w-full overflow-x-hidden">
@@ -74,49 +77,21 @@ export default function Section() {
         />
 
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6">
-          <Card
-            ImageUrl="/images/audi.png"
-            gas_type="Feul"
-            gear_type="Automatic"
-            location="Abuja"
-            milage="34899"
-            seats={8}
-            name="Mercedez Benz"
-            price={300000}
-          />
-
-          <Card
-            ImageUrl="/images/merc.png"
-            gas_type="Feul"
-            gear_type="Automatic"
-            location="Abuja"
-            milage="34899"
-            seats={8}
-            name="Toyota HighLander"
-            price={175000}
-          />
-
-          <Card
-            ImageUrl="/images/volks.png"
-            gas_type="Feul"
-            gear_type="Automatic"
-            location="Abuja"
-            milage="34899"
-            seats={8}
-            name="Ford 3320"
-            price={125000}
-          />
-
-          <Card
-            ImageUrl="/highlander.jpg"
-            gas_type="Feul"
-            gear_type="Automatic"
-            location="Abuja"
-            milage="34899"
-            seats={8}
-            name="Bugatti Vernon"
-            price={166000}
-          />
+          {status && <p role="status">{status}</p>}
+          {listings.slice(0, 4).map((l) => (
+            <Card
+              key={l.type + l.listingId}
+              href={bookingUrl(l)}
+              ImageUrl={imageUrl(l.image)}
+              gas_type={l.fuelType ?? "Fuel not listed"}
+              gear_type={l.transmission ?? "Not listed"}
+              location={l.type === "rent" ? "For rent" : "For sale"}
+              milage={l.mileageKm.toLocaleString()}
+              seats={l.seats}
+              name={l.title}
+              price={String(formatMoney(l.price, l.currency))}
+            />
+          ))}
         </div>
         <CarentoSections />
       </div>

@@ -2,6 +2,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useListings, bookingUrl, imageUrl } from "@/components/useListings";
+import { formatMoney } from "@/components/vehicle-order/format";
 import {
   MapPin,
   ClipboardList,
@@ -74,81 +77,6 @@ const steps = [
     title: "Begin Your Journey",
     description:
       "Start your adventure with confidence and ease.",
-  },
-];
-
-const cars = [
-  {
-    name: "Volkswagen Golf GTD",
-    location: "Manchester, England",
-    price: 650.25,
-    image: images.cars[0],
-    rating: "4.85",
-    reviews: "737 reviews",
-    mileage: "29,500 miles",
-    transmission: "Automatic",
-    fuel: "Diesel",
-    seats: "7 seats",
-  },
-  {
-    name: "Volvo S60 D4 R-Design",
-    location: "New South Wales, Australia",
-    price: 520.50,
-    image: images.cars[1],
-    rating: "4.90",
-    reviews: "672 reviews",
-    mileage: "25,100 miles",
-    transmission: "Automatic",
-    fuel: "Diesel",
-    seats: "7 seats",
-  },
-  {
-    name: "Jaguar XE 2.0d R-Sport",
-    location: "Manchester, England",
-    price: 498.25,
-    image: images.cars[2],
-    rating: "4.85",
-    reviews: "692 reviews",
-    mileage: "26,600 miles",
-    transmission: "Automatic",
-    fuel: "Diesel",
-    seats: "7 seats",
-  },
-  {
-    name: "Lexus IS 300h F Sport",
-    location: "Manchester, England",
-    price: 562.50,
-    image: images.cars[3],
-    rating: "4.72",
-    reviews: "755 reviews",
-    mileage: "25,100 miles",
-    transmission: "Automatic",
-    fuel: "Diesel",
-    seats: "7 seats",
-  },
-  {
-    name: "Subaru Impreza WRX STI",
-    location: "Manchester, England",
-    price: 575.00,
-    image: images.cars[4],
-    rating: "4.81",
-    reviews: "881 reviews",
-    mileage: "24,200 miles",
-    transmission: "Automatic",
-    fuel: "Diesel",
-    seats: "7 seats",
-  },
-  {
-    name: "Mini Cooper S Hardrop",
-    location: "Manchester, England",
-    price: 625.00,
-    image: images.cars[5],
-    rating: "4.75",
-    reviews: "812 reviews",
-    mileage: "27,500 miles",
-    transmission: "Automatic",
-    fuel: "Diesel",
-    seats: "7 seats",
   },
 ];
 
@@ -405,6 +333,7 @@ function LoanCalculator() {
 }
 
 function FeaturedListings() {
+  const { listings, status } = useListings();
   return (
     <section className="bg-[#171717] px-5 py-14 sm:py-24">
       <div className="mx-auto max-w-5xl">
@@ -414,60 +343,31 @@ function FeaturedListings() {
             subtitle="Find the perfect ride for any occasion"
           />
           <a
-            href="/vehicle"
+            href="/vehicles"
             className="flex shrink-0 items-center gap-2 rounded-xl bg-[#70f075] px-4 py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#5fe765] sm:px-6">
             View More <ArrowRight size={18} />
           </a>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {cars.map((car) => (
-            <article
-              key={car.name}
-              className="overflow-hidden rounded-xl bg-[#303030]">
-              <div className="relative">
-                <img
-                  src={car.image}
-                  alt={car.name}
-                  className="h-56 w-full object-cover sm:h-60"
-                />
-                <div className="absolute bottom-0 right-4 flex translate-y-1/2 items-center gap-1 rounded-full bg-black px-3 py-2 text-xs">
-                  <Star size={14} fill={GREEN} color={GREEN} />
-                  <strong>{car.rating}</strong>
-                  <span className="text-[#888]">({car.reviews})</span>
-                </div>
-              </div>
-
+          {status && <p role="status">{status}</p>}
+          {listings.slice(0, 6).map((car) => (
+            <article key={car.type + car.listingId} className="overflow-hidden rounded-xl bg-[#303030]">
+              <img src={imageUrl(car.image)} alt={car.title} className="h-56 w-full object-cover sm:h-60" />
               <div className="p-5 sm:p-6">
-                <h3 className="text-lg font-semibold">{car.name}</h3>
-                <p className="mt-2 flex items-center gap-2 text-sm text-[#999]">
-                  <MapPin size={17} /> {car.location}
-                </p>
-
-                <div className="mt-6 sm:mt-10 grid grid-cols-2 gap-x-3 sm:gap-x-4 gap-y-4 sm:gap-y-5 text-sm text-[#ddd]">
-                  <div className="flex items-center gap-2">
-                    <Gauge size={19} /> {car.mileage}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Settings size={19} /> {car.transmission}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Fuel size={19} /> {car.fuel}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Users size={19} /> {car.seats}
-                  </div>
+                <h3 className="text-lg font-semibold">{car.title}</h3>
+                <p className="mt-2 text-sm text-[#999]">{car.type === "rent" ? "For rent" : "For sale"}</p>
+                <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-[#ddd]">
+                  <div className="flex items-center gap-2"><Gauge size={19} /> {car.mileageKm.toLocaleString()} km</div>
+                  <div className="flex items-center gap-2"><Settings size={19} /> {car.transmission ?? "Not listed"}</div>
+                  <div className="flex items-center gap-2"><Fuel size={19} /> {car.fuelType ?? "Not listed"}</div>
+                  <div className="flex items-center gap-2"><Users size={19} /> {car.seats} seats</div>
                 </div>
-
                 <div className="mt-8 flex items-center justify-between gap-3">
-                  <p className="text-xl font-bold">
-                    ${car.price.toFixed(2)}
-                  </p>
-                  <a
-                    href="/cars"
-                    className="rounded-xl bg-[#202020] px-5 py-3 text-sm font-semibold transition hover:bg-[#151515]">
+                  <p className="text-xl font-bold">{formatMoney(car.price, car.currency)}</p>
+                  <Link href={bookingUrl(car)} className="rounded-xl bg-[#202020] px-5 py-3 text-sm font-semibold transition hover:bg-[#70f075] hover:text-black active:scale-95">
                     Book Now
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>
@@ -517,7 +417,7 @@ function SellYourCar() {
           </div>
 
           <a
-            href="/vehicle"
+            href="/vehicles"
             className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#70f075] px-5 py-3.5 sm:px-6 sm:py-4 font-semibold text-[#171717] transition hover:bg-[#5fe765]">
             Get Started Now <ArrowRight size={20} />
           </a>

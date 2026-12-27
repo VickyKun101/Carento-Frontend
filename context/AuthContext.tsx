@@ -68,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const redirectByRole = (role: User["role"]) => {
-    const destination = roleRedirects[role];
+    const destination = sessionStorage.getItem("carentoReturnTo") ?? roleRedirects[role];
 
     if (destination) {
       router.replace(destination);
@@ -80,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
    localStorage.setItem('token', token)
    setUser(user)
 
-   const destination = roleRedirects[user.role];
+   const destination = sessionStorage.getItem("carentoReturnTo") ?? roleRedirects[user.role];
 
    if (destination) {
      router.replace(destination);

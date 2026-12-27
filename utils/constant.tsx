@@ -8,6 +8,7 @@ export const Links = [
     {title: "Shop", url: "/shop"},
     {title: "Contact Us", url: "/contact"},
     { title: "Blog", url: "/blog" },
+    { title: "FAQ", url: "/faq" },
 ];
 
 export const adminNavLinks = [

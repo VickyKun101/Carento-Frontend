@@ -23,7 +23,7 @@ export default function RedirectByRole() {
 
     if (!user) return;
 
-    const destination = roleRedirects[user.role as keyof typeof roleRedirects];
+    const destination = sessionStorage.getItem("carentoReturnTo") ?? roleRedirects[user.role as keyof typeof roleRedirects];
 
     if (destination) {
       router.replace(destination);  
